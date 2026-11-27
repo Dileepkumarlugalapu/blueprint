@@ -10,3 +10,4 @@
 | W-006 | 2026-11-27 | WP-03 (`frontend/` React/TS/Vite Workbench + Benchmark Mode) + Review & Hardening (`WP03-R01`..`WP03-R02`) | Closed |
 | W-007 | 2026-11-27 | WP-04 Hardening (`tests/test_wp04_hardening.py`, `WP04-R01` UI state sync, `README.md`/`Makefile` quickstart, secret scan) | Closed |
 | W-008 | 2026-11-27 | WP-05 2x consecutive browser demo rehearsals, `docs/DEMO_SCRIPT.md`, visual polish (`WP05-R01`..`WP05-R02`), final `make validate` | Closed |
+| W-009 | 2026-11-27 | Submission-readiness fixes: track `data/demo_bundle/` & `data/dataset/`, disable live->replay silent fallback, disable Grid-Only in Replay, honest variant buttons, `export_dataset.py`, judge `README.md`, clean-clone verification | Closed |

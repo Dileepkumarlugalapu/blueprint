@@ -5,7 +5,11 @@
 __pycache__/
 .pytest_cache/
 .ruff_cache/
-data/
+data/*
+!data/demo_bundle/
+!data/demo_bundle/**
+!data/dataset/
+!data/dataset/**
 artifacts/
 node_modules/
 frontend/dist/

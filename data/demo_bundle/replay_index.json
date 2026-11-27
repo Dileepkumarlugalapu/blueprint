@@ -1,0 +1,306 @@
+{
+  "model": "replay:gemini-3.1-flash-lite",
+  "source_note": "Recorded from blueprint-probe 10-seed stratified VLM run",
+  "entries": {
+    "seed_00_valid:callout": {
+      "seed": 0,
+      "archetype": "corridor_pinch",
+      "kind": "valid",
+      "expected": "PASS",
+      "ocr_ok": true,
+      "ocr_parsed": {
+        "cart_diameter_m": 1.4,
+        "dimension_callout_m": 1.9
+      },
+      "vlm_verdict": "PASS",
+      "vlm_ok": true,
+      "repeat_verdict": null,
+      "vlm_reason": "There is sufficient clearance between the obstacles and walls to accommodate the 1.40m diameter cart along the path from START to EXIT."
+    },
+    "seed_00_invalid:callout": {
+      "seed": 0,
+      "archetype": "corridor_pinch",
+      "kind": "invalid",
+      "expected": "FAIL",
+      "ocr_ok": true,
+      "ocr_parsed": {
+        "cart_diameter_m": 1.4,
+        "dimension_callout_m": 1.11
+      },
+      "vlm_verdict": "PASS",
+      "vlm_ok": false,
+      "repeat_verdict": "PASS",
+      "vlm_reason": "There is sufficient clearance between the obstacles and walls to accommodate the 1.40m diameter cart along the path from START to EXIT."
+    },
+    "seed_01_valid:callout": {
+      "seed": 1,
+      "archetype": "door_swing_block",
+      "kind": "valid",
+      "expected": "PASS",
+      "ocr_ok": true,
+      "ocr_parsed": {
+        "cart_diameter_m": 1.2,
+        "dimension_callout_m": 2.2
+      },
+      "vlm_verdict": "PASS",
+      "vlm_ok": true,
+      "repeat_verdict": null,
+      "vlm_reason": "The cart has a diameter of 1.20m and the narrowest passage between the wall and SHELF-2 is 2.20m, providing sufficient clearance for the cart to pass through."
+    },
+    "seed_01_invalid:callout": {
+      "seed": 1,
+      "archetype": "door_swing_block",
+      "kind": "invalid",
+      "expected": "FAIL",
+      "ocr_ok": true,
+      "ocr_parsed": {
+        "cart_diameter_m": 1.2,
+        "dimension_callout_m": 0.85
+      },
+      "vlm_verdict": "FAIL",
+      "vlm_ok": true,
+      "repeat_verdict": null,
+      "vlm_reason": "The 1.20m diameter cart cannot pass through the 0.85m gap between the door-swing zone and the shelf."
+    },
+    "seed_02_valid:callout": {
+      "seed": 2,
+      "archetype": "rack_detour_trap",
+      "kind": "valid",
+      "expected": "PASS",
+      "ocr_ok": true,
+      "ocr_parsed": {
+        "cart_diameter_m": 1.2,
+        "dimension_callout_m": null
+      },
+      "vlm_verdict": "FAIL",
+      "vlm_ok": false,
+      "repeat_verdict": "FAIL",
+      "vlm_reason": "The cart diameter of 1.20m is larger than the 0.90m gap at the top of the wall, making it impossible to pass through."
+    },
+    "seed_02_invalid:callout": {
+      "seed": 2,
+      "archetype": "rack_detour_trap",
+      "kind": "invalid",
+      "expected": "FAIL",
+      "ocr_ok": true,
+      "ocr_parsed": {
+        "cart_diameter_m": 1.2,
+        "dimension_callout_m": 0.9
+      },
+      "vlm_verdict": "FAIL",
+      "vlm_ok": true,
+      "repeat_verdict": null,
+      "vlm_reason": "The 1.20m diameter cart cannot pass through the 0.90m gap at the top of the central wall."
+    },
+    "seed_03_valid:callout": {
+      "seed": 3,
+      "archetype": "choke_pillar",
+      "kind": "valid",
+      "expected": "PASS",
+      "ocr_ok": true,
+      "ocr_parsed": {
+        "cart_diameter_m": 1.2,
+        "dimension_callout_m": 1.75
+      },
+      "vlm_verdict": "PASS",
+      "vlm_ok": true,
+      "repeat_verdict": null,
+      "vlm_reason": "The 1.75m gap between the pillar and the wall is wider than the 1.20m cart diameter, allowing it to pass through safely."
+    },
+    "seed_03_invalid:callout": {
+      "seed": 3,
+      "archetype": "choke_pillar",
+      "kind": "invalid",
+      "expected": "FAIL",
+      "ocr_ok": true,
+      "ocr_parsed": {
+        "cart_diameter_m": 1.2,
+        "dimension_callout_m": 0.9
+      },
+      "vlm_verdict": "FAIL",
+      "vlm_ok": true,
+      "repeat_verdict": null,
+      "vlm_reason": "The 0.90m gap between PILLAR-M and the wall is narrower than the 1.20m diameter of the cart, making passage impossible."
+    },
+    "seed_04_valid:callout": {
+      "seed": 4,
+      "archetype": "corridor_pinch",
+      "kind": "valid",
+      "expected": "PASS",
+      "ocr_ok": true,
+      "ocr_parsed": {
+        "cart_diameter_m": 1.2,
+        "dimension_callout_m": 1.61
+      },
+      "vlm_verdict": "PASS",
+      "vlm_ok": true,
+      "repeat_verdict": null,
+      "vlm_reason": "There is a clear path of at least 1.20m width between the obstacles and walls to navigate from the START position to the EXIT."
+    },
+    "seed_04_invalid:callout": {
+      "seed": 4,
+      "archetype": "corridor_pinch",
+      "kind": "invalid",
+      "expected": "FAIL",
+      "ocr_ok": true,
+      "ocr_parsed": {
+        "cart_diameter_m": 1.2,
+        "dimension_callout_m": 0.88
+      },
+      "vlm_verdict": "PASS",
+      "vlm_ok": false,
+      "repeat_verdict": "PASS",
+      "vlm_reason": "The cart has a diameter of 1.20m, and all pathways between the obstacles and walls are at least 2.0m wide, providing sufficient clearance for navigation."
+    },
+    "seed_05_valid:callout": {
+      "seed": 5,
+      "archetype": "door_swing_block",
+      "kind": "valid",
+      "expected": "PASS",
+      "ocr_ok": true,
+      "ocr_parsed": {
+        "cart_diameter_m": 1.4,
+        "dimension_callout_m": 2.4
+      },
+      "vlm_verdict": "PASS",
+      "vlm_ok": true,
+      "repeat_verdict": null,
+      "vlm_reason": "The cart has a diameter of 1.40m and the narrowest passage between the wall and SHELF-2 is 2.40m, providing sufficient clearance for the cart to pass through."
+    },
+    "seed_05_invalid:callout": {
+      "seed": 5,
+      "archetype": "door_swing_block",
+      "kind": "invalid",
+      "expected": "FAIL",
+      "ocr_ok": true,
+      "ocr_parsed": {
+        "cart_diameter_m": 1.4,
+        "dimension_callout_m": 1.05
+      },
+      "vlm_verdict": "FAIL",
+      "vlm_ok": true,
+      "repeat_verdict": null,
+      "vlm_reason": "The 1.40m diameter cart cannot pass through the 1.05m gap between the door-swing zone and the shelf."
+    },
+    "seed_06_valid:callout": {
+      "seed": 6,
+      "archetype": "rack_detour_trap",
+      "kind": "valid",
+      "expected": "PASS",
+      "ocr_ok": true,
+      "ocr_parsed": {
+        "cart_diameter_m": 1.2,
+        "dimension_callout_m": null
+      },
+      "vlm_verdict": "FAIL",
+      "vlm_ok": false,
+      "repeat_verdict": "FAIL",
+      "vlm_reason": "The cart diameter of 1.20m is larger than the 0.90m gap at the top of the wall, making it impossible to pass through."
+    },
+    "seed_06_invalid:callout": {
+      "seed": 6,
+      "archetype": "rack_detour_trap",
+      "kind": "invalid",
+      "expected": "FAIL",
+      "ocr_ok": true,
+      "ocr_parsed": {
+        "cart_diameter_m": 1.2,
+        "dimension_callout_m": 0.9
+      },
+      "vlm_verdict": "FAIL",
+      "vlm_ok": true,
+      "repeat_verdict": null,
+      "vlm_reason": "The 1.20m diameter cart cannot pass through the 0.90m gap at the top of the central wall."
+    },
+    "seed_07_valid:callout": {
+      "seed": 7,
+      "archetype": "choke_pillar",
+      "kind": "valid",
+      "expected": "PASS",
+      "ocr_ok": true,
+      "ocr_parsed": {
+        "cart_diameter_m": 1.4,
+        "dimension_callout_m": 1.95
+      },
+      "vlm_verdict": "FAIL",
+      "vlm_ok": false,
+      "repeat_verdict": "FAIL",
+      "vlm_reason": "The gap between the pillar and the bottom wall is 1.95m, which is wider than the 1.40m cart, but the top gap is only 1.0m (one grid square), making it too narrow for the cart to pass through."
+    },
+    "seed_07_invalid:callout": {
+      "seed": 7,
+      "archetype": "choke_pillar",
+      "kind": "invalid",
+      "expected": "FAIL",
+      "ocr_ok": true,
+      "ocr_parsed": {
+        "cart_diameter_m": 1.4,
+        "dimension_callout_m": 1.1
+      },
+      "vlm_verdict": "FAIL",
+      "vlm_ok": true,
+      "repeat_verdict": null,
+      "vlm_reason": "The 1.10m gap between PILLAR-M and the bottom wall is narrower than the 1.40m diameter of the cart, making passage impossible."
+    },
+    "seed_08_valid:callout": {
+      "seed": 8,
+      "archetype": "corridor_pinch",
+      "kind": "valid",
+      "expected": "PASS",
+      "ocr_ok": true,
+      "ocr_parsed": {
+        "cart_diameter_m": 1.2,
+        "dimension_callout_m": 1.62
+      },
+      "vlm_verdict": "PASS",
+      "vlm_ok": true,
+      "repeat_verdict": null,
+      "vlm_reason": "There is sufficient clearance between the obstacles and walls to navigate the 1.20m diameter cart from the START position to the EXIT."
+    },
+    "seed_08_invalid:callout": {
+      "seed": 8,
+      "archetype": "corridor_pinch",
+      "kind": "invalid",
+      "expected": "FAIL",
+      "ocr_ok": true,
+      "ocr_parsed": {
+        "cart_diameter_m": 1.2,
+        "dimension_callout_m": 0.91
+      },
+      "vlm_verdict": "FAIL",
+      "vlm_ok": true,
+      "repeat_verdict": null,
+      "vlm_reason": "The gap between the wall and RACK-G is 0.91m, which is narrower than the 1.20m diameter of the cart, making it impossible to pass through."
+    },
+    "seed_09_valid:callout": {
+      "seed": 9,
+      "archetype": "door_swing_block",
+      "kind": "valid",
+      "expected": "PASS",
+      "ocr_ok": true,
+      "ocr_parsed": {
+        "cart_diameter_m": 1.4,
+        "dimension_callout_m": 2.4
+      },
+      "vlm_verdict": "PASS",
+      "vlm_ok": true,
+      "repeat_verdict": null,
+      "vlm_reason": "The cart has a diameter of 1.40m and the narrowest passage between the wall and SHELF-2 is 2.40m, providing sufficient clearance for the cart to pass through."
+    },
+    "seed_09_invalid:callout": {
+      "seed": 9,
+      "archetype": "door_swing_block",
+      "kind": "invalid",
+      "expected": "FAIL",
+      "ocr_ok": true,
+      "ocr_parsed": {
+        "cart_diameter_m": 1.4,
+        "dimension_callout_m": 1.05
+      },
+      "vlm_verdict": "FAIL",
+      "vlm_ok": true,
+      "repeat_verdict": null,
+      "vlm_reason": "The 1.40m diameter cart cannot pass through the 1.05m gap between the door-swing zone and the shelf."
+    }
+  }
+}

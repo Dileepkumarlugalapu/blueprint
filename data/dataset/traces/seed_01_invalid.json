@@ -1,0 +1,89 @@
+{
+  "case_id": "seed_01_invalid",
+  "spec": {
+    "case_id": "seed_01_invalid",
+    "seed": 1,
+    "archetype": "door_swing_block",
+    "width_m": 14.0,
+    "height_m": 9.0,
+    "cart_width_m": 1.2,
+    "start": [
+      2.0,
+      4.3
+    ],
+    "exit_pt": [
+      12.0,
+      4.3
+    ],
+    "walls": [
+      {
+        "wall_id": "w_top",
+        "x1": 7.0,
+        "y1": 0.2,
+        "x2": 7.0,
+        "y2": 3.0,
+        "thickness": 0.2
+      },
+      {
+        "wall_id": "w_bot",
+        "x1": 7.0,
+        "y1": 5.3,
+        "x2": 7.0,
+        "y2": 8.8,
+        "thickness": 0.2
+      }
+    ],
+    "obstacles": [
+      {
+        "obs_id": "obs1",
+        "x": 2.5,
+        "y": 1.2,
+        "w": 2.0,
+        "h": 1.4,
+        "label": "ZONE-1"
+      },
+      {
+        "obs_id": "obs2",
+        "x": 9.2,
+        "y": 2.6,
+        "w": 1.5,
+        "h": 3.2,
+        "label": "SHELF-2"
+      }
+    ],
+    "doors": [
+      {
+        "door_id": "D1",
+        "hinge_x": 7.0,
+        "hinge_y": 3.0,
+        "leaf_len": 1.35,
+        "start_deg": 0.0,
+        "end_deg": 90.0
+      }
+    ],
+    "callouts": [
+      {
+        "x1": 8.35,
+        "y1": 3.8,
+        "x2": 9.2,
+        "y2": 3.8,
+        "text": "0.85m",
+        "offset": -0.45
+      }
+    ],
+    "expected_pass": false,
+    "violation_note": "Door D1 swing arc reduces clearance to 0.85m (< 1.20m cart)",
+    "violation_zone": [
+      8.35,
+      3.8,
+      1.1
+    ]
+  },
+  "oracle": {
+    "passed": false,
+    "path": [],
+    "swept_collision_area": 0.0,
+    "min_obstacle_clearance_m": 0.0,
+    "reason": "No collision-free path with required cart clearance"
+  }
+}

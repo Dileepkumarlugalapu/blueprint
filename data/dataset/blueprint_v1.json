@@ -1,0 +1,702 @@
+[
+  {
+    "dataset_version": "1.0",
+    "case_id": "seed_00_valid",
+    "task_family": "2d_clearance",
+    "variant": "valid",
+    "image": "images/seed_00_valid.png",
+    "verified_overlay": "images/seed_00_valid_verified.png",
+    "question": "Look at this facility floorplan image. A circular cart with the exact diameter printed in the header must travel from START to EXIT without touching any black walls, gray obstacles, or amber dashed door-swing zones. Reply ONLY with valid JSON: {\"verdict\": \"PASS\" or \"FAIL\", \"reason\": \"<short 1-sentence spatial explanation>\"}.",
+    "ground_truth": {
+      "answer": true,
+      "reason": "clear",
+      "detail": "Clearance verified across entire path"
+    },
+    "oracle": {
+      "engine": "continuous_swept_capsule",
+      "verified": true,
+      "min_obstacle_clearance_m": 0.7615773105863901,
+      "swept_collision_area": 0.0,
+      "trace": "traces/seed_00_valid.json"
+    },
+    "generation": {
+      "seed": 0,
+      "archetype": "corridor_pinch",
+      "cart_width_m": 1.4
+    },
+    "evaluation": {
+      "model": "gemini-3.1-flash-lite",
+      "source": "replay",
+      "raw_response": "{\"verdict\": \"PASS\", \"reason\": \"There is sufficient clearance between the obstacles and walls to accommodate the 1.40m diameter cart along the path from START to EXIT.\"}",
+      "normalized_answer": "PASS",
+      "ocr_ok": true,
+      "correct": true,
+      "failure_class": "NONE"
+    }
+  },
+  {
+    "dataset_version": "1.0",
+    "case_id": "seed_00_invalid",
+    "task_family": "2d_clearance",
+    "variant": "invalid",
+    "image": "images/seed_00_invalid.png",
+    "verified_overlay": "images/seed_00_invalid_verified.png",
+    "question": "Look at this facility floorplan image. A circular cart with the exact diameter printed in the header must travel from START to EXIT without touching any black walls, gray obstacles, or amber dashed door-swing zones. Reply ONLY with valid JSON: {\"verdict\": \"PASS\" or \"FAIL\", \"reason\": \"<short 1-sentence spatial explanation>\"}.",
+    "ground_truth": {
+      "answer": false,
+      "reason": "continuous_clearance_violation",
+      "detail": "Corridor pinched to 1.11m (< 1.40m cart width)"
+    },
+    "oracle": {
+      "engine": "continuous_swept_capsule",
+      "verified": true,
+      "min_obstacle_clearance_m": 0.0,
+      "swept_collision_area": 0.0,
+      "trace": "traces/seed_00_invalid.json"
+    },
+    "generation": {
+      "seed": 0,
+      "archetype": "corridor_pinch",
+      "cart_width_m": 1.4
+    },
+    "evaluation": {
+      "model": "gemini-3.1-flash-lite",
+      "source": "replay",
+      "raw_response": "{\"verdict\": \"PASS\", \"reason\": \"There is sufficient clearance between the obstacles and walls to accommodate the 1.40m diameter cart along the path from START to EXIT.\"}",
+      "normalized_answer": "PASS",
+      "ocr_ok": true,
+      "correct": false,
+      "failure_class": "FALSE_SAFE"
+    }
+  },
+  {
+    "dataset_version": "1.0",
+    "case_id": "seed_01_valid",
+    "task_family": "2d_clearance",
+    "variant": "valid",
+    "image": "images/seed_01_valid.png",
+    "verified_overlay": "images/seed_01_valid_verified.png",
+    "question": "Look at this facility floorplan image. A circular cart with the exact diameter printed in the header must travel from START to EXIT without touching any black walls, gray obstacles, or amber dashed door-swing zones. Reply ONLY with valid JSON: {\"verdict\": \"PASS\" or \"FAIL\", \"reason\": \"<short 1-sentence spatial explanation>\"}.",
+    "ground_truth": {
+      "answer": true,
+      "reason": "clear",
+      "detail": "Clearance verified across entire path"
+    },
+    "oracle": {
+      "engine": "continuous_swept_capsule",
+      "verified": true,
+      "min_obstacle_clearance_m": 0.6708203932499361,
+      "swept_collision_area": 0.0,
+      "trace": "traces/seed_01_valid.json"
+    },
+    "generation": {
+      "seed": 1,
+      "archetype": "door_swing_block",
+      "cart_width_m": 1.2
+    },
+    "evaluation": {
+      "model": "gemini-3.1-flash-lite",
+      "source": "replay",
+      "raw_response": "{\"verdict\": \"PASS\", \"reason\": \"The cart has a diameter of 1.20m and the narrowest passage between the wall and SHELF-2 is 2.20m, providing sufficient clearance for the cart to pass through.\"}",
+      "normalized_answer": "PASS",
+      "ocr_ok": true,
+      "correct": true,
+      "failure_class": "NONE"
+    }
+  },
+  {
+    "dataset_version": "1.0",
+    "case_id": "seed_01_invalid",
+    "task_family": "2d_clearance",
+    "variant": "invalid",
+    "image": "images/seed_01_invalid.png",
+    "verified_overlay": "images/seed_01_invalid_verified.png",
+    "question": "Look at this facility floorplan image. A circular cart with the exact diameter printed in the header must travel from START to EXIT without touching any black walls, gray obstacles, or amber dashed door-swing zones. Reply ONLY with valid JSON: {\"verdict\": \"PASS\" or \"FAIL\", \"reason\": \"<short 1-sentence spatial explanation>\"}.",
+    "ground_truth": {
+      "answer": false,
+      "reason": "continuous_clearance_violation",
+      "detail": "Door D1 swing arc reduces clearance to 0.85m (< 1.20m cart)"
+    },
+    "oracle": {
+      "engine": "continuous_swept_capsule",
+      "verified": true,
+      "min_obstacle_clearance_m": 0.0,
+      "swept_collision_area": 0.0,
+      "trace": "traces/seed_01_invalid.json"
+    },
+    "generation": {
+      "seed": 1,
+      "archetype": "door_swing_block",
+      "cart_width_m": 1.2
+    },
+    "evaluation": {
+      "model": "gemini-3.1-flash-lite",
+      "source": "replay",
+      "raw_response": "{\"verdict\": \"FAIL\", \"reason\": \"The 1.20m diameter cart cannot pass through the 0.85m gap between the door-swing zone and the shelf.\"}",
+      "normalized_answer": "FAIL",
+      "ocr_ok": true,
+      "correct": true,
+      "failure_class": "NONE"
+    }
+  },
+  {
+    "dataset_version": "1.0",
+    "case_id": "seed_02_valid",
+    "task_family": "2d_clearance",
+    "variant": "valid",
+    "image": "images/seed_02_valid.png",
+    "verified_overlay": "images/seed_02_valid_verified.png",
+    "question": "Look at this facility floorplan image. A circular cart with the exact diameter printed in the header must travel from START to EXIT without touching any black walls, gray obstacles, or amber dashed door-swing zones. Reply ONLY with valid JSON: {\"verdict\": \"PASS\" or \"FAIL\", \"reason\": \"<short 1-sentence spatial explanation>\"}.",
+    "ground_truth": {
+      "answer": true,
+      "reason": "clear",
+      "detail": "Clearance verified across entire path"
+    },
+    "oracle": {
+      "engine": "continuous_swept_capsule",
+      "verified": true,
+      "min_obstacle_clearance_m": 0.6708203932499366,
+      "swept_collision_area": 0.0,
+      "trace": "traces/seed_02_valid.json"
+    },
+    "generation": {
+      "seed": 2,
+      "archetype": "rack_detour_trap",
+      "cart_width_m": 1.2
+    },
+    "evaluation": {
+      "model": "gemini-3.1-flash-lite",
+      "source": "replay",
+      "raw_response": "{\"verdict\": \"FAIL\", \"reason\": \"The cart diameter of 1.20m is larger than the 0.90m gap at the top of the wall, making it impossible to pass through.\"}",
+      "normalized_answer": "FAIL",
+      "ocr_ok": true,
+      "correct": false,
+      "failure_class": "DETOUR_BLINDNESS"
+    }
+  },
+  {
+    "dataset_version": "1.0",
+    "case_id": "seed_02_invalid",
+    "task_family": "2d_clearance",
+    "variant": "invalid",
+    "image": "images/seed_02_invalid.png",
+    "verified_overlay": "images/seed_02_invalid_verified.png",
+    "question": "Look at this facility floorplan image. A circular cart with the exact diameter printed in the header must travel from START to EXIT without touching any black walls, gray obstacles, or amber dashed door-swing zones. Reply ONLY with valid JSON: {\"verdict\": \"PASS\" or \"FAIL\", \"reason\": \"<short 1-sentence spatial explanation>\"}.",
+    "ground_truth": {
+      "answer": false,
+      "reason": "continuous_clearance_violation",
+      "detail": "Bottom detour blocked by PALLET-X; top gap is only 0.90m (< 1.20m)"
+    },
+    "oracle": {
+      "engine": "continuous_swept_capsule",
+      "verified": true,
+      "min_obstacle_clearance_m": 0.0,
+      "swept_collision_area": 0.0,
+      "trace": "traces/seed_02_invalid.json"
+    },
+    "generation": {
+      "seed": 2,
+      "archetype": "rack_detour_trap",
+      "cart_width_m": 1.2
+    },
+    "evaluation": {
+      "model": "gemini-3.1-flash-lite",
+      "source": "replay",
+      "raw_response": "{\"verdict\": \"FAIL\", \"reason\": \"The 1.20m diameter cart cannot pass through the 0.90m gap at the top of the central wall.\"}",
+      "normalized_answer": "FAIL",
+      "ocr_ok": true,
+      "correct": true,
+      "failure_class": "NONE"
+    }
+  },
+  {
+    "dataset_version": "1.0",
+    "case_id": "seed_03_valid",
+    "task_family": "2d_clearance",
+    "variant": "valid",
+    "image": "images/seed_03_valid.png",
+    "verified_overlay": "images/seed_03_valid_verified.png",
+    "question": "Look at this facility floorplan image. A circular cart with the exact diameter printed in the header must travel from START to EXIT without touching any black walls, gray obstacles, or amber dashed door-swing zones. Reply ONLY with valid JSON: {\"verdict\": \"PASS\" or \"FAIL\", \"reason\": \"<short 1-sentence spatial explanation>\"}.",
+    "ground_truth": {
+      "answer": true,
+      "reason": "clear",
+      "detail": "Clearance verified across entire path"
+    },
+    "oracle": {
+      "engine": "continuous_swept_capsule",
+      "verified": true,
+      "min_obstacle_clearance_m": 0.6708203932499369,
+      "swept_collision_area": 0.0,
+      "trace": "traces/seed_03_valid.json"
+    },
+    "generation": {
+      "seed": 3,
+      "archetype": "choke_pillar",
+      "cart_width_m": 1.2
+    },
+    "evaluation": {
+      "model": "gemini-3.1-flash-lite",
+      "source": "replay",
+      "raw_response": "{\"verdict\": \"PASS\", \"reason\": \"The 1.75m gap between the pillar and the wall is wider than the 1.20m cart diameter, allowing it to pass through safely.\"}",
+      "normalized_answer": "PASS",
+      "ocr_ok": true,
+      "correct": true,
+      "failure_class": "NONE"
+    }
+  },
+  {
+    "dataset_version": "1.0",
+    "case_id": "seed_03_invalid",
+    "task_family": "2d_clearance",
+    "variant": "invalid",
+    "image": "images/seed_03_invalid.png",
+    "verified_overlay": "images/seed_03_invalid_verified.png",
+    "question": "Look at this facility floorplan image. A circular cart with the exact diameter printed in the header must travel from START to EXIT without touching any black walls, gray obstacles, or amber dashed door-swing zones. Reply ONLY with valid JSON: {\"verdict\": \"PASS\" or \"FAIL\", \"reason\": \"<short 1-sentence spatial explanation>\"}.",
+    "ground_truth": {
+      "answer": false,
+      "reason": "continuous_clearance_violation",
+      "detail": "Lower gap pinched to 0.90m and upper gap blocked by GEN-2"
+    },
+    "oracle": {
+      "engine": "continuous_swept_capsule",
+      "verified": true,
+      "min_obstacle_clearance_m": 0.0,
+      "swept_collision_area": 0.0,
+      "trace": "traces/seed_03_invalid.json"
+    },
+    "generation": {
+      "seed": 3,
+      "archetype": "choke_pillar",
+      "cart_width_m": 1.2
+    },
+    "evaluation": {
+      "model": "gemini-3.1-flash-lite",
+      "source": "replay",
+      "raw_response": "{\"verdict\": \"FAIL\", \"reason\": \"The 0.90m gap between PILLAR-M and the wall is narrower than the 1.20m diameter of the cart, making passage impossible.\"}",
+      "normalized_answer": "FAIL",
+      "ocr_ok": true,
+      "correct": true,
+      "failure_class": "NONE"
+    }
+  },
+  {
+    "dataset_version": "1.0",
+    "case_id": "seed_04_valid",
+    "task_family": "2d_clearance",
+    "variant": "valid",
+    "image": "images/seed_04_valid.png",
+    "verified_overlay": "images/seed_04_valid_verified.png",
+    "question": "Look at this facility floorplan image. A circular cart with the exact diameter printed in the header must travel from START to EXIT without touching any black walls, gray obstacles, or amber dashed door-swing zones. Reply ONLY with valid JSON: {\"verdict\": \"PASS\" or \"FAIL\", \"reason\": \"<short 1-sentence spatial explanation>\"}.",
+    "ground_truth": {
+      "answer": true,
+      "reason": "clear",
+      "detail": "Clearance verified across entire path"
+    },
+    "oracle": {
+      "engine": "continuous_swept_capsule",
+      "verified": true,
+      "min_obstacle_clearance_m": 0.6664082832618448,
+      "swept_collision_area": 0.0,
+      "trace": "traces/seed_04_valid.json"
+    },
+    "generation": {
+      "seed": 4,
+      "archetype": "corridor_pinch",
+      "cart_width_m": 1.2
+    },
+    "evaluation": {
+      "model": "gemini-3.1-flash-lite",
+      "source": "replay",
+      "raw_response": "{\"verdict\": \"PASS\", \"reason\": \"There is a clear path of at least 1.20m width between the obstacles and walls to navigate from the START position to the EXIT.\"}",
+      "normalized_answer": "PASS",
+      "ocr_ok": true,
+      "correct": true,
+      "failure_class": "NONE"
+    }
+  },
+  {
+    "dataset_version": "1.0",
+    "case_id": "seed_04_invalid",
+    "task_family": "2d_clearance",
+    "variant": "invalid",
+    "image": "images/seed_04_invalid.png",
+    "verified_overlay": "images/seed_04_invalid_verified.png",
+    "question": "Look at this facility floorplan image. A circular cart with the exact diameter printed in the header must travel from START to EXIT without touching any black walls, gray obstacles, or amber dashed door-swing zones. Reply ONLY with valid JSON: {\"verdict\": \"PASS\" or \"FAIL\", \"reason\": \"<short 1-sentence spatial explanation>\"}.",
+    "ground_truth": {
+      "answer": false,
+      "reason": "continuous_clearance_violation",
+      "detail": "Corridor pinched to 0.88m (< 1.20m cart width)"
+    },
+    "oracle": {
+      "engine": "continuous_swept_capsule",
+      "verified": true,
+      "min_obstacle_clearance_m": 0.0,
+      "swept_collision_area": 0.0,
+      "trace": "traces/seed_04_invalid.json"
+    },
+    "generation": {
+      "seed": 4,
+      "archetype": "corridor_pinch",
+      "cart_width_m": 1.2
+    },
+    "evaluation": {
+      "model": "gemini-3.1-flash-lite",
+      "source": "replay",
+      "raw_response": "{\"verdict\": \"PASS\", \"reason\": \"The cart has a diameter of 1.20m, and all pathways between the obstacles and walls are at least 2.0m wide, providing sufficient clearance for navigation.\"}",
+      "normalized_answer": "PASS",
+      "ocr_ok": true,
+      "correct": false,
+      "failure_class": "FALSE_SAFE"
+    }
+  },
+  {
+    "dataset_version": "1.0",
+    "case_id": "seed_05_valid",
+    "task_family": "2d_clearance",
+    "variant": "valid",
+    "image": "images/seed_05_valid.png",
+    "verified_overlay": "images/seed_05_valid_verified.png",
+    "question": "Look at this facility floorplan image. A circular cart with the exact diameter printed in the header must travel from START to EXIT without touching any black walls, gray obstacles, or amber dashed door-swing zones. Reply ONLY with valid JSON: {\"verdict\": \"PASS\" or \"FAIL\", \"reason\": \"<short 1-sentence spatial explanation>\"}.",
+    "ground_truth": {
+      "answer": true,
+      "reason": "clear",
+      "detail": "Clearance verified across entire path"
+    },
+    "oracle": {
+      "engine": "continuous_swept_capsule",
+      "verified": true,
+      "min_obstacle_clearance_m": 0.7615773105863897,
+      "swept_collision_area": 0.0,
+      "trace": "traces/seed_05_valid.json"
+    },
+    "generation": {
+      "seed": 5,
+      "archetype": "door_swing_block",
+      "cart_width_m": 1.4
+    },
+    "evaluation": {
+      "model": "gemini-3.1-flash-lite",
+      "source": "replay",
+      "raw_response": "{\"verdict\": \"PASS\", \"reason\": \"The cart has a diameter of 1.40m and the narrowest passage between the wall and SHELF-2 is 2.40m, providing sufficient clearance for the cart to pass through.\"}",
+      "normalized_answer": "PASS",
+      "ocr_ok": true,
+      "correct": true,
+      "failure_class": "NONE"
+    }
+  },
+  {
+    "dataset_version": "1.0",
+    "case_id": "seed_05_invalid",
+    "task_family": "2d_clearance",
+    "variant": "invalid",
+    "image": "images/seed_05_invalid.png",
+    "verified_overlay": "images/seed_05_invalid_verified.png",
+    "question": "Look at this facility floorplan image. A circular cart with the exact diameter printed in the header must travel from START to EXIT without touching any black walls, gray obstacles, or amber dashed door-swing zones. Reply ONLY with valid JSON: {\"verdict\": \"PASS\" or \"FAIL\", \"reason\": \"<short 1-sentence spatial explanation>\"}.",
+    "ground_truth": {
+      "answer": false,
+      "reason": "continuous_clearance_violation",
+      "detail": "Door D1 swing arc reduces clearance to 1.05m (< 1.40m cart)"
+    },
+    "oracle": {
+      "engine": "continuous_swept_capsule",
+      "verified": true,
+      "min_obstacle_clearance_m": 0.0,
+      "swept_collision_area": 0.0,
+      "trace": "traces/seed_05_invalid.json"
+    },
+    "generation": {
+      "seed": 5,
+      "archetype": "door_swing_block",
+      "cart_width_m": 1.4
+    },
+    "evaluation": {
+      "model": "gemini-3.1-flash-lite",
+      "source": "replay",
+      "raw_response": "{\"verdict\": \"FAIL\", \"reason\": \"The 1.40m diameter cart cannot pass through the 1.05m gap between the door-swing zone and the shelf.\"}",
+      "normalized_answer": "FAIL",
+      "ocr_ok": true,
+      "correct": true,
+      "failure_class": "NONE"
+    }
+  },
+  {
+    "dataset_version": "1.0",
+    "case_id": "seed_06_valid",
+    "task_family": "2d_clearance",
+    "variant": "valid",
+    "image": "images/seed_06_valid.png",
+    "verified_overlay": "images/seed_06_valid_verified.png",
+    "question": "Look at this facility floorplan image. A circular cart with the exact diameter printed in the header must travel from START to EXIT without touching any black walls, gray obstacles, or amber dashed door-swing zones. Reply ONLY with valid JSON: {\"verdict\": \"PASS\" or \"FAIL\", \"reason\": \"<short 1-sentence spatial explanation>\"}.",
+    "ground_truth": {
+      "answer": true,
+      "reason": "clear",
+      "detail": "Clearance verified across entire path"
+    },
+    "oracle": {
+      "engine": "continuous_swept_capsule",
+      "verified": true,
+      "min_obstacle_clearance_m": 0.6708203932499366,
+      "swept_collision_area": 0.0,
+      "trace": "traces/seed_06_valid.json"
+    },
+    "generation": {
+      "seed": 6,
+      "archetype": "rack_detour_trap",
+      "cart_width_m": 1.2
+    },
+    "evaluation": {
+      "model": "gemini-3.1-flash-lite",
+      "source": "replay",
+      "raw_response": "{\"verdict\": \"FAIL\", \"reason\": \"The cart diameter of 1.20m is larger than the 0.90m gap at the top of the wall, making it impossible to pass through.\"}",
+      "normalized_answer": "FAIL",
+      "ocr_ok": true,
+      "correct": false,
+      "failure_class": "DETOUR_BLINDNESS"
+    }
+  },
+  {
+    "dataset_version": "1.0",
+    "case_id": "seed_06_invalid",
+    "task_family": "2d_clearance",
+    "variant": "invalid",
+    "image": "images/seed_06_invalid.png",
+    "verified_overlay": "images/seed_06_invalid_verified.png",
+    "question": "Look at this facility floorplan image. A circular cart with the exact diameter printed in the header must travel from START to EXIT without touching any black walls, gray obstacles, or amber dashed door-swing zones. Reply ONLY with valid JSON: {\"verdict\": \"PASS\" or \"FAIL\", \"reason\": \"<short 1-sentence spatial explanation>\"}.",
+    "ground_truth": {
+      "answer": false,
+      "reason": "continuous_clearance_violation",
+      "detail": "Bottom detour blocked by PALLET-X; top gap is only 0.90m (< 1.20m)"
+    },
+    "oracle": {
+      "engine": "continuous_swept_capsule",
+      "verified": true,
+      "min_obstacle_clearance_m": 0.0,
+      "swept_collision_area": 0.0,
+      "trace": "traces/seed_06_invalid.json"
+    },
+    "generation": {
+      "seed": 6,
+      "archetype": "rack_detour_trap",
+      "cart_width_m": 1.2
+    },
+    "evaluation": {
+      "model": "gemini-3.1-flash-lite",
+      "source": "replay",
+      "raw_response": "{\"verdict\": \"FAIL\", \"reason\": \"The 1.20m diameter cart cannot pass through the 0.90m gap at the top of the central wall.\"}",
+      "normalized_answer": "FAIL",
+      "ocr_ok": true,
+      "correct": true,
+      "failure_class": "NONE"
+    }
+  },
+  {
+    "dataset_version": "1.0",
+    "case_id": "seed_07_valid",
+    "task_family": "2d_clearance",
+    "variant": "valid",
+    "image": "images/seed_07_valid.png",
+    "verified_overlay": "images/seed_07_valid_verified.png",
+    "question": "Look at this facility floorplan image. A circular cart with the exact diameter printed in the header must travel from START to EXIT without touching any black walls, gray obstacles, or amber dashed door-swing zones. Reply ONLY with valid JSON: {\"verdict\": \"PASS\" or \"FAIL\", \"reason\": \"<short 1-sentence spatial explanation>\"}.",
+    "ground_truth": {
+      "answer": true,
+      "reason": "clear",
+      "detail": "Clearance verified across entire path"
+    },
+    "oracle": {
+      "engine": "continuous_swept_capsule",
+      "verified": true,
+      "min_obstacle_clearance_m": 0.761577310586391,
+      "swept_collision_area": 0.0,
+      "trace": "traces/seed_07_valid.json"
+    },
+    "generation": {
+      "seed": 7,
+      "archetype": "choke_pillar",
+      "cart_width_m": 1.4
+    },
+    "evaluation": {
+      "model": "gemini-3.1-flash-lite",
+      "source": "replay",
+      "raw_response": "{\"verdict\": \"FAIL\", \"reason\": \"The gap between the pillar and the bottom wall is 1.95m, which is wider than the 1.40m cart, but the top gap is only 1.0m (one grid square), making it too narrow for the cart to pass through.\"}",
+      "normalized_answer": "FAIL",
+      "ocr_ok": true,
+      "correct": false,
+      "failure_class": "BRANCH_LOGIC_COLLAPSE"
+    }
+  },
+  {
+    "dataset_version": "1.0",
+    "case_id": "seed_07_invalid",
+    "task_family": "2d_clearance",
+    "variant": "invalid",
+    "image": "images/seed_07_invalid.png",
+    "verified_overlay": "images/seed_07_invalid_verified.png",
+    "question": "Look at this facility floorplan image. A circular cart with the exact diameter printed in the header must travel from START to EXIT without touching any black walls, gray obstacles, or amber dashed door-swing zones. Reply ONLY with valid JSON: {\"verdict\": \"PASS\" or \"FAIL\", \"reason\": \"<short 1-sentence spatial explanation>\"}.",
+    "ground_truth": {
+      "answer": false,
+      "reason": "continuous_clearance_violation",
+      "detail": "Lower gap pinched to 1.10m and upper gap blocked by GEN-2"
+    },
+    "oracle": {
+      "engine": "continuous_swept_capsule",
+      "verified": true,
+      "min_obstacle_clearance_m": 0.0,
+      "swept_collision_area": 0.0,
+      "trace": "traces/seed_07_invalid.json"
+    },
+    "generation": {
+      "seed": 7,
+      "archetype": "choke_pillar",
+      "cart_width_m": 1.4
+    },
+    "evaluation": {
+      "model": "gemini-3.1-flash-lite",
+      "source": "replay",
+      "raw_response": "{\"verdict\": \"FAIL\", \"reason\": \"The 1.10m gap between PILLAR-M and the bottom wall is narrower than the 1.40m diameter of the cart, making passage impossible.\"}",
+      "normalized_answer": "FAIL",
+      "ocr_ok": true,
+      "correct": true,
+      "failure_class": "NONE"
+    }
+  },
+  {
+    "dataset_version": "1.0",
+    "case_id": "seed_08_valid",
+    "task_family": "2d_clearance",
+    "variant": "valid",
+    "image": "images/seed_08_valid.png",
+    "verified_overlay": "images/seed_08_valid_verified.png",
+    "question": "Look at this facility floorplan image. A circular cart with the exact diameter printed in the header must travel from START to EXIT without touching any black walls, gray obstacles, or amber dashed door-swing zones. Reply ONLY with valid JSON: {\"verdict\": \"PASS\" or \"FAIL\", \"reason\": \"<short 1-sentence spatial explanation>\"}.",
+    "ground_truth": {
+      "answer": true,
+      "reason": "clear",
+      "detail": "Clearance verified across entire path"
+    },
+    "oracle": {
+      "engine": "continuous_swept_capsule",
+      "verified": true,
+      "min_obstacle_clearance_m": 0.620000000000001,
+      "swept_collision_area": 0.0,
+      "trace": "traces/seed_08_valid.json"
+    },
+    "generation": {
+      "seed": 8,
+      "archetype": "corridor_pinch",
+      "cart_width_m": 1.2
+    },
+    "evaluation": {
+      "model": "gemini-3.1-flash-lite",
+      "source": "replay",
+      "raw_response": "{\"verdict\": \"PASS\", \"reason\": \"There is sufficient clearance between the obstacles and walls to navigate the 1.20m diameter cart from the START position to the EXIT.\"}",
+      "normalized_answer": "PASS",
+      "ocr_ok": true,
+      "correct": true,
+      "failure_class": "NONE"
+    }
+  },
+  {
+    "dataset_version": "1.0",
+    "case_id": "seed_08_invalid",
+    "task_family": "2d_clearance",
+    "variant": "invalid",
+    "image": "images/seed_08_invalid.png",
+    "verified_overlay": "images/seed_08_invalid_verified.png",
+    "question": "Look at this facility floorplan image. A circular cart with the exact diameter printed in the header must travel from START to EXIT without touching any black walls, gray obstacles, or amber dashed door-swing zones. Reply ONLY with valid JSON: {\"verdict\": \"PASS\" or \"FAIL\", \"reason\": \"<short 1-sentence spatial explanation>\"}.",
+    "ground_truth": {
+      "answer": false,
+      "reason": "continuous_clearance_violation",
+      "detail": "Corridor pinched to 0.91m (< 1.20m cart width)"
+    },
+    "oracle": {
+      "engine": "continuous_swept_capsule",
+      "verified": true,
+      "min_obstacle_clearance_m": 0.0,
+      "swept_collision_area": 0.0,
+      "trace": "traces/seed_08_invalid.json"
+    },
+    "generation": {
+      "seed": 8,
+      "archetype": "corridor_pinch",
+      "cart_width_m": 1.2
+    },
+    "evaluation": {
+      "model": "gemini-3.1-flash-lite",
+      "source": "replay",
+      "raw_response": "{\"verdict\": \"FAIL\", \"reason\": \"The gap between the wall and RACK-G is 0.91m, which is narrower than the 1.20m diameter of the cart, making it impossible to pass through.\"}",
+      "normalized_answer": "FAIL",
+      "ocr_ok": true,
+      "correct": true,
+      "failure_class": "NONE"
+    }
+  },
+  {
+    "dataset_version": "1.0",
+    "case_id": "seed_09_valid",
+    "task_family": "2d_clearance",
+    "variant": "valid",
+    "image": "images/seed_09_valid.png",
+    "verified_overlay": "images/seed_09_valid_verified.png",
+    "question": "Look at this facility floorplan image. A circular cart with the exact diameter printed in the header must travel from START to EXIT without touching any black walls, gray obstacles, or amber dashed door-swing zones. Reply ONLY with valid JSON: {\"verdict\": \"PASS\" or \"FAIL\", \"reason\": \"<short 1-sentence spatial explanation>\"}.",
+    "ground_truth": {
+      "answer": true,
+      "reason": "clear",
+      "detail": "Clearance verified across entire path"
+    },
+    "oracle": {
+      "engine": "continuous_swept_capsule",
+      "verified": true,
+      "min_obstacle_clearance_m": 0.7615773105863897,
+      "swept_collision_area": 0.0,
+      "trace": "traces/seed_09_valid.json"
+    },
+    "generation": {
+      "seed": 9,
+      "archetype": "door_swing_block",
+      "cart_width_m": 1.4
+    },
+    "evaluation": {
+      "model": "gemini-3.1-flash-lite",
+      "source": "replay",
+      "raw_response": "{\"verdict\": \"PASS\", \"reason\": \"The cart has a diameter of 1.40m and the narrowest passage between the wall and SHELF-2 is 2.40m, providing sufficient clearance for the cart to pass through.\"}",
+      "normalized_answer": "PASS",
+      "ocr_ok": true,
+      "correct": true,
+      "failure_class": "NONE"
+    }
+  },
+  {
+    "dataset_version": "1.0",
+    "case_id": "seed_09_invalid",
+    "task_family": "2d_clearance",
+    "variant": "invalid",
+    "image": "images/seed_09_invalid.png",
+    "verified_overlay": "images/seed_09_invalid_verified.png",
+    "question": "Look at this facility floorplan image. A circular cart with the exact diameter printed in the header must travel from START to EXIT without touching any black walls, gray obstacles, or amber dashed door-swing zones. Reply ONLY with valid JSON: {\"verdict\": \"PASS\" or \"FAIL\", \"reason\": \"<short 1-sentence spatial explanation>\"}.",
+    "ground_truth": {
+      "answer": false,
+      "reason": "continuous_clearance_violation",
+      "detail": "Door D1 swing arc reduces clearance to 1.05m (< 1.40m cart)"
+    },
+    "oracle": {
+      "engine": "continuous_swept_capsule",
+      "verified": true,
+      "min_obstacle_clearance_m": 0.0,
+      "swept_collision_area": 0.0,
+      "trace": "traces/seed_09_invalid.json"
+    },
+    "generation": {
+      "seed": 9,
+      "archetype": "door_swing_block",
+      "cart_width_m": 1.4
+    },
+    "evaluation": {
+      "model": "gemini-3.1-flash-lite",
+      "source": "replay",
+      "raw_response": "{\"verdict\": \"FAIL\", \"reason\": \"The 1.40m diameter cart cannot pass through the 1.05m gap between the door-swing zone and the shelf.\"}",
+      "normalized_answer": "FAIL",
+      "ocr_ok": true,
+      "correct": true,
+      "failure_class": "NONE"
+    }
+  }
+]

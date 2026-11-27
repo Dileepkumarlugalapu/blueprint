@@ -141,9 +141,13 @@ export default function App() {
             value={providerMode}
             onChange={(e) => {
               const next = e.target.value as ProviderMode;
+              const nextRender = next === "replay" ? "callout" : renderMode;
               setProviderMode(next);
+              if (next === "replay" && renderMode !== "callout") {
+                setRenderMode("callout");
+              }
               if (tab === "inspector") {
-                void handleEvaluate(seed, kind, renderMode, next);
+                void handleEvaluate(seed, kind, nextRender, next);
               }
             }}
             aria-label="Provider Mode"
@@ -235,7 +239,11 @@ export default function App() {
                 }}
               >
                 <option value="callout">Callouts ON</option>
-                <option value="grid_only">Grid-Only (No Shortcuts)</option>
+                <option value="grid_only" disabled={providerMode === "replay"}>
+                  {providerMode === "replay"
+                    ? "Grid-Only (Live API only)"
+                    : "Grid-Only (No Shortcuts)"}
+                </option>
               </select>
             </label>
 
@@ -251,14 +259,14 @@ export default function App() {
               disabled={loading}
               onClick={() => void handleMutate("invalid")}
             >
-              Inject Violation
+              Switch to Invalid Variant
             </button>
             <button
               className="btn success"
               disabled={loading}
               onClick={() => void handleMutate("valid")}
             >
-              Repair Layout
+              Switch to Valid Variant
             </button>
             <button
               className="btn"
@@ -372,7 +380,11 @@ export default function App() {
                 onChange={(e) => setRenderMode(e.target.value as RenderMode)}
               >
                 <option value="callout">Callouts ON</option>
-                <option value="grid_only">Grid-Only</option>
+                <option value="grid_only" disabled={providerMode === "replay"}>
+                  {providerMode === "replay"
+                    ? "Grid-Only (Live API only)"
+                    : "Grid-Only (No Shortcuts)"}
+                </option>
               </select>
             </label>
             <button

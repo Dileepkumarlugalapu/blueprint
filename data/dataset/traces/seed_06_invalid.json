@@ -1,0 +1,80 @@
+{
+  "case_id": "seed_06_invalid",
+  "spec": {
+    "case_id": "seed_06_invalid",
+    "seed": 6,
+    "archetype": "rack_detour_trap",
+    "width_m": 14.0,
+    "height_m": 9.0,
+    "cart_width_m": 1.2,
+    "start": [
+      2.0,
+      6.2
+    ],
+    "exit_pt": [
+      12.0,
+      6.2
+    ],
+    "walls": [
+      {
+        "wall_id": "w_mid",
+        "x1": 7.0,
+        "y1": 2.6,
+        "x2": 7.0,
+        "y2": 7.9,
+        "thickness": 0.2
+      }
+    ],
+    "obstacles": [
+      {
+        "obs_id": "obs_l",
+        "x": 3.5,
+        "y": 3.2,
+        "w": 1.6,
+        "h": 1.8,
+        "label": "BIN-A"
+      },
+      {
+        "obs_id": "obs_r",
+        "x": 9.0,
+        "y": 3.2,
+        "w": 1.6,
+        "h": 1.8,
+        "label": "BIN-B"
+      },
+      {
+        "obs_id": "obs_blk",
+        "x": 6.3,
+        "y": 0.5,
+        "w": 1.4,
+        "h": 1.8,
+        "label": "PALLET-X"
+      }
+    ],
+    "doors": [],
+    "callouts": [
+      {
+        "x1": 7.0,
+        "y1": 7.9,
+        "x2": 7.0,
+        "y2": 8.8,
+        "text": "0.90m",
+        "offset": 0.45
+      }
+    ],
+    "expected_pass": false,
+    "violation_note": "Bottom detour blocked by PALLET-X; top gap is only 0.90m (< 1.20m)",
+    "violation_zone": [
+      7.0,
+      1.4,
+      1.2
+    ]
+  },
+  "oracle": {
+    "passed": false,
+    "path": [],
+    "swept_collision_area": 0.0,
+    "min_obstacle_clearance_m": 0.0,
+    "reason": "No collision-free path with required cart clearance"
+  }
+}

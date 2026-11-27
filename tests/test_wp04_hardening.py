@@ -93,6 +93,26 @@ def test_grid_only_replay_reports_missing_entry_without_500(tmp_path: Path) -> N
     assert ev["source"] == "error"
 
 
+def test_live_mode_without_api_key_reports_api_error_not_replay(
+    tmp_path: Path, monkeypatch
+) -> None:
+    monkeypatch.setenv("GEMINI_API_KEY", "")
+    monkeypatch.setenv("GOOGLE_API_KEY", "")
+    app = create_app(
+        cache_path=tmp_path / "cache.jsonl",
+        replay_path=Path("data/demo_bundle/replay_index.json"),
+    )
+    client = TestClient(app)
+    res = client.post(
+        "/api/evaluate",
+        json={"seed": 0, "kind": "invalid", "mode": "callout", "provider_mode": "live"},
+    )
+    assert res.status_code == 200
+    ev = res.json()["evaluation"]
+    assert ev["source"] == "error"
+    assert ev["failure_class"] == "API_ERROR"
+
+
 def test_offline_replay_demo_works_with_zero_api_keys(tmp_path: Path, monkeypatch) -> None:
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     monkeypatch.delenv("GOOGLE_API_KEY", raising=False)

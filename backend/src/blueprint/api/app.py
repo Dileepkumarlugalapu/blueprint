@@ -4,6 +4,7 @@ import base64
 from pathlib import Path
 from typing import Annotated, Literal
 
+from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import Field
@@ -101,6 +102,7 @@ def create_app(
     cache_path: Path = _DEFAULT_CACHE,
     replay_path: Path = _DEFAULT_REPLAY,
 ) -> FastAPI:
+    load_dotenv()
     app = FastAPI(title="Blueprint Spatial-Constraint Verification", version=__version__)
     app.add_middleware(
         CORSMiddleware,
@@ -117,7 +119,7 @@ def create_app(
             primary=GeminiVLMProvider(),
             cache=DiskVLMCache(cache_path),
             replay=replay,
-            allow_replay_fallback=True,
+            allow_replay_fallback=False,
         )
 
     @app.get("/health")

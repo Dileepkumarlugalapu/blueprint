@@ -1,0 +1,80 @@
+{
+  "case_id": "seed_07_invalid",
+  "spec": {
+    "case_id": "seed_07_invalid",
+    "seed": 7,
+    "archetype": "choke_pillar",
+    "width_m": 14.0,
+    "height_m": 9.0,
+    "cart_width_m": 1.4,
+    "start": [
+      1.8,
+      4.5
+    ],
+    "exit_pt": [
+      12.2,
+      4.5
+    ],
+    "walls": [
+      {
+        "wall_id": "w_top",
+        "x1": 6.8,
+        "y1": 0.2,
+        "x2": 6.8,
+        "y2": 2.05,
+        "thickness": 0.2
+      },
+      {
+        "wall_id": "w_bot",
+        "x1": 6.8,
+        "y1": 6.95,
+        "x2": 6.8,
+        "y2": 8.8,
+        "thickness": 0.2
+      }
+    ],
+    "obstacles": [
+      {
+        "obs_id": "pil_mid",
+        "x": 6.3,
+        "y": 3.15,
+        "w": 1.0,
+        "h": 1.0,
+        "label": "PILLAR-M"
+      },
+      {
+        "obs_id": "eq_block",
+        "x": 6.3,
+        "y": 5.2,
+        "w": 1.0,
+        "h": 1.85,
+        "label": "GEN-2"
+      }
+    ],
+    "doors": [],
+    "callouts": [
+      {
+        "x1": 6.8,
+        "y1": 2.05,
+        "x2": 6.8,
+        "y2": 3.15,
+        "text": "1.10m",
+        "offset": 0.55
+      }
+    ],
+    "expected_pass": false,
+    "violation_note": "Lower gap pinched to 1.10m and upper gap blocked by GEN-2",
+    "violation_zone": [
+      6.8,
+      2.5999999999999996,
+      1.1
+    ]
+  },
+  "oracle": {
+    "passed": false,
+    "path": [],
+    "swept_collision_area": 0.0,
+    "min_obstacle_clearance_m": 0.0,
+    "reason": "No collision-free path with required cart clearance"
+  }
+}
