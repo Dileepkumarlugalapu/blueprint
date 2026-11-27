@@ -1,4 +1,4 @@
 # Next Task
 
-1. Owner reviews Step 1 Foundation & Architecture.
-2. On authorization, execute **WP-01**: implement `blueprint/core/`, `blueprint/oracle/`, `blueprint/generator/`, `blueprint/renderer/`, and comprehensive unit/corner-case/batch tests, followed by Tester & Hydrogen Independent Review passes.
+1. Conduct Hydrogen Independent Review of WP-01 (`core/`, `oracle/`, `generator/`, `renderer/`, and `tests/`).
+2. Remediate any findings, then authorize **WP-02** (`evaluator/` VLM resilience/cache/classifier + `api/` FastAPI endpoints).

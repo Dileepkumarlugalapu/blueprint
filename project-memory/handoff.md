@@ -3,15 +3,13 @@
 Last updated: 2026-11-27
 
 ## State
-Step 1 Foundation is complete in `/Users/dileep/.gemini/antigravity/scratch/blueprint`. No feature implementation has started.
+WP-01 implementation is complete and `make validate` passed (`ruff check`: 0 errors; `pytest`: `19 passed in 13.36s`).
 
 ## Read First
 1. `AGENTS.md`
 2. `docs/ARCHITECTURE.md`
-3. `docs/ROADMAP.md`
-4. `docs/WORKFLOW.md`
-5. `project-memory/status.md`
-6. `project-memory/next-task.md`
+3. `project-memory/status.md`
+4. `project-memory/acceptance.md`
 
 ## Next Authorized Action
-Await owner authorization to begin **WP-01 (Core Contracts, Geometric Oracle, Procedural Generator, & Architectural Renderer)**.
+Run Hydrogen Independent Review on WP-01 before authorizing WP-02.
