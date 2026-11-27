@@ -67,3 +67,24 @@ def test_grid_only_mode_omits_callouts_and_differs_from_callout_mode() -> None:
     b_callout, _ = render_blueprint_png_bytes(pair.invalid, mode=RenderMode.CALLOUT)
     b_grid, _ = render_blueprint_png_bytes(pair.invalid, mode=RenderMode.GRID_ONLY)
     assert b_callout != b_grid
+
+
+def test_layout_audit_detects_callout_overlapping_obstacle() -> None:
+    from blueprint.core.contracts import BlueprintSpec, DimensionCallout, Obstacle
+
+    bp = BlueprintSpec(
+        case_id="callout_on_obs",
+        seed=0,
+        archetype=Archetype.CORRIDOR_PINCH,
+        width_m=10.0,
+        height_m=6.0,
+        cart_width_m=1.20,
+        start=(1.5, 3.0),
+        exit_pt=(8.5, 3.0),
+        obstacles=(Obstacle(obs_id="o1", x=4.0, y=2.0, w=2.0, h=2.0, label="O1"),),
+        callouts=(DimensionCallout(x1=4.0, y1=3.0, x2=6.0, y2=3.0, text="2.00m", offset=0.0),),
+        expected_pass=True,
+    )
+    _, audit = render_blueprint_svg(bp, mode=RenderMode.CALLOUT)
+    assert audit.passed is False
+    assert audit.callout_overlaps >= 1

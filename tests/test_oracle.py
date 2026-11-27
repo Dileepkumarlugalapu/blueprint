@@ -123,7 +123,7 @@ def test_continuous_route_validator_rejects_grazing_or_cutting_path() -> None:
     assert area > 0.1
 
 
-def test_start_inside_obstacle_fails_closed() -> None:
+def test_start_inside_obstacle_and_rounding_overlap_fail_closed() -> None:
     bp = BlueprintSpec(
         case_id="start_blocked",
         seed=0,
@@ -135,5 +135,37 @@ def test_start_inside_obstacle_fails_closed() -> None:
         exit_pt=(8.5, 3.0),
         expected_pass=False,
     )
-    res = verify_blueprint(bp)
-    assert res.passed is False
+    assert verify_blueprint(bp).passed is False
+
+    # WP01-R01 regression: start=(3.56, 3.0) overlaps o1 (ends at 2.98) by 2cm,
+    # even though rounding to 0.10m grid cell (3.60) would look clear.
+    bp_round = BlueprintSpec(
+        case_id="start_round_overlap",
+        seed=0,
+        archetype=Archetype.CORRIDOR_PINCH,
+        width_m=10.0,
+        height_m=6.0,
+        cart_width_m=1.20,
+        start=(3.56, 3.0),
+        exit_pt=(8.5, 3.0),
+        obstacles=(Obstacle(obs_id="o1", x=2.0, y=1.0, w=0.98, h=4.0, label="O1"),),
+        expected_pass=False,
+    )
+    assert verify_blueprint(bp_round).passed is False
+
+
+def test_start_equals_exit_with_clearance_passes() -> None:
+    bp_same = BlueprintSpec(
+        case_id="same_pt",
+        seed=0,
+        archetype=Archetype.CORRIDOR_PINCH,
+        width_m=10.0,
+        height_m=6.0,
+        cart_width_m=1.20,
+        start=(5.0, 3.0),
+        exit_pt=(5.0, 3.0),
+        expected_pass=True,
+    )
+    res = verify_blueprint(bp_same)
+    assert res.passed is True
+    assert res.swept_collision_area == 0.0

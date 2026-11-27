@@ -100,6 +100,35 @@ def verify_blueprint(spec: BlueprintSpec, grid_step: float = 0.10) -> OracleResu
     """
     orig_union = build_obstacles_union(spec)
     cart_r = spec.cart_width_m / 2.0
+
+    # Explicit bounds & continuous start/exit clearance check (prevents grid-rounding false PASS)
+    for label, pt in (("Start", spec.start), ("Exit", spec.exit_pt)):
+        px, py = pt
+        if not (
+            0.2 + cart_r - 1e-6 <= px <= spec.width_m - 0.2 - cart_r + 1e-6
+            and 0.2 + cart_r - 1e-6 <= py <= spec.height_m - 0.2 - cart_r + 1e-6
+        ):
+            return OracleResult(passed=False, reason=f"{label} is out of valid interior bounds")
+        p_geom = Point(px, py)
+        if (
+            p_geom.buffer(cart_r).intersection(orig_union).area > 1e-4
+            or p_geom.distance(orig_union) < cart_r - 1e-3
+        ):
+            return OracleResult(
+                passed=False,
+                reason=f"{label} lacks continuous cart clearance",
+            )
+
+    if math.hypot(spec.start[0] - spec.exit_pt[0], spec.start[1] - spec.exit_pt[1]) < 1e-6:
+        min_d = float(Point(spec.start).distance(orig_union))
+        return OracleResult(
+            passed=True,
+            path=(spec.start, spec.exit_pt),
+            swept_collision_area=0.0,
+            min_obstacle_clearance_m=min_d,
+            reason="Start equals exit with verified continuous clearance",
+        )
+
     inflated = orig_union.buffer(cart_r + 0.02, quad_segs=8)
 
     nx = int(round(spec.width_m / grid_step)) + 1
@@ -175,12 +204,13 @@ def verify_blueprint(spec: BlueprintSpec, grid_step: float = 0.10) -> OracleResu
             reason="No collision-free path with required cart clearance",
         )
 
-    raw_pts: list[tuple[float, float]] = []
+    raw_pts: list[tuple[float, float]] = [spec.exit_pt]
     cur = g_idx
     while cur in came_from:
         raw_pts.append(to_xy(cur[0], cur[1]))
         cur = came_from[cur]
     raw_pts.append(to_xy(s_idx[0], s_idx[1]))
+    raw_pts.append(spec.start)
     raw_pts.reverse()
     path = tuple(raw_pts)
 

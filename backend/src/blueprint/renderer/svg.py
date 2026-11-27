@@ -37,10 +37,7 @@ def _px(x_m: float, y_m: float, height_m: float) -> tuple[float, float]:
 
 def _escape_xml(text: str) -> str:
     return (
-        text.replace("&", "&amp;")
-        .replace("<", "&lt;")
-        .replace(">", "&gt;")
-        .replace('"', "&quot;")
+        text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
     )
 
 
@@ -160,6 +157,19 @@ def render_blueprint_svg(
     )
 
     callout_boxes: list[_BBox] = []
+    obstacle_boxes = [
+        _BBox(
+            _px(o.x, o.y + o.h, spec.height_m)[0],
+            _px(o.x, o.y + o.h, spec.height_m)[1],
+            _px(o.x, o.y + o.h, spec.height_m)[0] + o.w * SCALE,
+            _px(o.x, o.y + o.h, spec.height_m)[1] + o.h * SCALE,
+        )
+        for o in spec.obstacles
+    ]
+    endpoint_boxes = [
+        _BBox(sx - cart_r_px, sy - cart_r_px, sx + cart_r_px, sy + cart_r_px),
+        _BBox(ex - cart_r_px, ey - cart_r_px, ex + cart_r_px, ey + cart_r_px),
+    ]
     callout_overlaps = 0
     out_of_bounds = 0
 
@@ -180,7 +190,11 @@ def render_blueprint_svg(
             )
             mx, my = (ax1 + ax2) / 2.0, (ay1 + ay2) / 2.0
             box = _BBox(mx - 28.0, my - 11.0, mx + 28.0, my + 11.0)
-            if any(box.overlaps(prev, pad=2.0) for prev in callout_boxes):
+            if (
+                any(box.overlaps(prev, pad=2.0) for prev in callout_boxes)
+                or any(box.overlaps(ob, pad=0.0) for ob in obstacle_boxes)
+                or any(box.overlaps(ep, pad=0.0) for ep in endpoint_boxes)
+            ):
                 callout_overlaps += 1
             if box.x1 < 10 or box.y1 < 50 or box.x2 > w_px - 10 or box.y2 > h_px - 10:
                 out_of_bounds += 1
