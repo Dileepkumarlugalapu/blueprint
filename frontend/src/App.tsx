@@ -139,7 +139,13 @@ export default function App() {
           <select
             className="select-dark"
             value={providerMode}
-            onChange={(e) => setProviderMode(e.target.value as ProviderMode)}
+            onChange={(e) => {
+              const next = e.target.value as ProviderMode;
+              setProviderMode(next);
+              if (tab === "inspector") {
+                void handleEvaluate(seed, kind, renderMode, next);
+              }
+            }}
             aria-label="Provider Mode"
           >
             <option value="replay">Replay (Recorded Offline)</option>
@@ -205,7 +211,14 @@ export default function App() {
 
             <label>
               <strong>Layout:</strong>{" "}
-              <select value={kind} onChange={(e) => setKind(e.target.value as CaseKind)}>
+              <select
+                value={kind}
+                onChange={(e) => {
+                  const nk = e.target.value as CaseKind;
+                  setKind(nk);
+                  void handleEvaluate(seed, nk, renderMode, providerMode);
+                }}
+              >
                 <option value="valid">Valid</option>
                 <option value="invalid">Invalid</option>
               </select>
@@ -215,7 +228,11 @@ export default function App() {
               <strong>Render:</strong>{" "}
               <select
                 value={renderMode}
-                onChange={(e) => setRenderMode(e.target.value as RenderMode)}
+                onChange={(e) => {
+                  const nm = e.target.value as RenderMode;
+                  setRenderMode(nm);
+                  void handleEvaluate(seed, kind, nm, providerMode);
+                }}
               >
                 <option value="callout">Callouts ON</option>
                 <option value="grid_only">Grid-Only (No Shortcuts)</option>

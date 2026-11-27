@@ -11,3 +11,4 @@ Last updated: 2026-11-27
 | WP02-R02 | WP-02 | LOW | `BenchmarkRequest.seeds` lacked per-element `[0, 100_000]` bounds | CLOSED | Added `Annotated[int, Field(ge=0, le=100_000)]` on `BenchmarkRequest.seeds`; regression in `tests/test_api.py` |
 | WP03-R01 | WP-03 | MEDIUM | `handleMutate` discarded `mutateLayout` result before `evaluateCase`, risking stale UI on evaluation failure | CLOSED | Applied `mutateLayout` geometry/overlay state immediately before `evaluateCase` in `frontend/src/App.tsx` |
 | WP03-R02 | WP-03 | LOW | Preset `<select>` rendered duplicate `<option>` when `seed:kind` matched a preset | CLOSED | Guarded custom `<option>` with `!PRESETS.some(...)` in `frontend/src/App.tsx` |
+| WP04-R01 | WP-04 | MEDIUM | Changing `Provider`, `Layout`, or `Render` mode in UI left stale image/verdict on screen until `Evaluate AI` was clicked | CLOSED | Wired `onChange` handlers in `frontend/src/App.tsx` to immediately re-evaluate and sync UI state |

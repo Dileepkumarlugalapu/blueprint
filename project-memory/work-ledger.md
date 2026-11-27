@@ -8,3 +8,4 @@
 | W-004 | 2026-11-27 | WP-01 Hydrogen Independent Review + Hardening (`WP01-R01`..`WP01-R03`) + `21` passing tests & probe retest | Closed |
 | W-005 | 2026-11-27 | WP-02 (`evaluator/`, `api/`, `data/demo_bundle/replay_index.json`) + Hydrogen Review & Hardening (`WP02-R01`..`WP02-R02`) | Closed |
 | W-006 | 2026-11-27 | WP-03 (`frontend/` React/TS/Vite Workbench + Benchmark Mode) + Review & Hardening (`WP03-R01`..`WP03-R02`) | Closed |
+| W-007 | 2026-11-27 | WP-04 Hardening (`tests/test_wp04_hardening.py`, `WP04-R01` UI state sync, `README.md`/`Makefile` quickstart, secret scan) | Closed |
