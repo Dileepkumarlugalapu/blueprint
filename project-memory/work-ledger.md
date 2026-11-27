@@ -6,3 +6,4 @@
 | W-002 | 2026-11-27 | Pre-WP-01 gap closure (API resilience, 30s demo-first spec, WP exit gates, Dec 5-6 freeze, Hydrogen review, Git baseline commit) | Complete |
 | W-003 | 2026-11-27 | WP-01 implementation (`core/`, `oracle/`, `generator/`, `renderer/`) + `19` passing tests (`make validate`) | Complete |
 | W-004 | 2026-11-27 | WP-01 Hydrogen Independent Review + Hardening (`WP01-R01`..`WP01-R03`) + `21` passing tests & probe retest | Closed |
+| W-005 | 2026-11-27 | WP-02 (`evaluator/`, `api/`, `data/demo_bundle/replay_index.json`) + Hydrogen Review & Hardening (`WP02-R01`..`WP02-R02`) | Closed |

@@ -1,5 +1,6 @@
 # Next Task
 
-Authorize and implement **WP-02**:
-- `blueprint/evaluator/`: `VLMProvider` abstraction (30s timeout, bounded retries, key redaction), disk cache (`data/vlm_cache.jsonl`), offline `replay` bundle, OCR control, repeatability runner, and failure classifier (`FALSE_SAFE`, `DETOUR_BLINDNESS`, `BRANCH_LOGIC_COLLAPSE`, `OCR_ERROR`).
-- `blueprint/api/`: FastAPI endpoints (`/health`, `/api/generate`, `/api/verify`, `/api/mutate`, `/api/evaluate`, `/api/benchmark/run`) + API tests.
+Authorize and implement **WP-03**:
+- Scaffold `frontend/` (React + TypeScript + Vite) for the Demo-First Workbench UI:
+  - 30-second Judge Flow: Clean Floorplan -> Side-by-side AI Verdict vs. Verified Oracle -> Level-2 Overlay Reveal -> One-click `Inject Violation` / `Repair Layout`.
+  - Benchmark Mode view: Run `N` seeds, display OCR vs. Reachability vs. Pair Consistency + Failure Taxonomy breakdown (`FALSE_SAFE`, `DETOUR_BLINDNESS`, `BRANCH_LOGIC_COLLAPSE`).
