@@ -1,4 +1,4 @@
-.PHONY: test lint validate
+.PHONY: test lint frontend-build frontend-lint validate
 
 test:
 	.venv/bin/pytest -q
@@ -6,4 +6,10 @@ test:
 lint:
 	.venv/bin/ruff check backend/src tests
 
-validate: lint test
+frontend-lint:
+	cd frontend && npm run lint
+
+frontend-build:
+	cd frontend && npm run build
+
+validate: lint test frontend-lint frontend-build
