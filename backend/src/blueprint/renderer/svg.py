@@ -239,16 +239,16 @@ def render_blueprint_svg(
         )
         verdict_badge = (
             f'<text x="{w_px - MARGIN_X:.1f}" y="38" text-anchor="end" '
-            f'font-family="{FONT_SANS}" font-size="15" font-weight="800" '
+            f'font-family="{FONT_SANS}" font-size="13" font-weight="800" '
             f'fill="{v_col}">{v_txt}</text>'
         )
 
-    mode_label = "Grid: 1.0m" if mode is RenderMode.GRID_ONLY else "Grid: 1.0m | Callouts: ON"
+    mode_label = "Grid 1.0m" if mode is RenderMode.GRID_ONLY else "Grid 1.0m | Callouts"
     header = (
         f'<text x="{MARGIN_X:.1f}" y="38" font-family="{FONT_SANS}" '
-        f'font-size="16" font-weight="700" fill="#0F172A">'
-        f"Facility Blueprint ({spec.width_m:.0f}m x {spec.height_m:.0f}m) | "
-        f"Cart Diameter: {spec.cart_width_m:.2f}m | {mode_label}</text>"
+        f'font-size="14" font-weight="700" fill="#0F172A">'
+        f"Blueprint {spec.width_m:.0f}x{spec.height_m:.0f}m | "
+        f"Cart {spec.cart_width_m:.2f}m | {mode_label}</text>"
         f"{verdict_badge}"
     )
 

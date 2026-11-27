@@ -59,8 +59,8 @@ def test_grid_only_mode_omits_callouts_and_differs_from_callout_mode() -> None:
     svg_callout, _ = render_blueprint_svg(pair.invalid, mode=RenderMode.CALLOUT)
     svg_grid, _ = render_blueprint_svg(pair.invalid, mode=RenderMode.GRID_ONLY)
 
-    assert "Callouts: ON" in svg_callout
-    assert "Callouts: ON" not in svg_grid
+    assert "Callouts" in svg_callout
+    assert "Callouts" not in svg_grid
     assert pair.invalid.callouts[0].text in svg_callout
     assert pair.invalid.callouts[0].text not in svg_grid
 

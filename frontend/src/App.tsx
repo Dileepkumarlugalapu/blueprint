@@ -414,7 +414,7 @@ export default function App() {
                 ))}
               </div>
 
-              <div className="card">
+              <div className="card" style={{ overflowX: "auto" }}>
                 <table>
                   <thead>
                     <tr>
