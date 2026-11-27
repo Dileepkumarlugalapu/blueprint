@@ -5,6 +5,8 @@ import type {
   MutateResponse,
   ProviderMode,
   RenderMode,
+  Showcase3DCondition,
+  Showcase3DResponse,
 } from "./types";
 
 async function postJson<T>(url: string, body: unknown): Promise<T> {
@@ -52,4 +54,14 @@ export function runBenchmark(params: {
   provider_mode: ProviderMode;
 }): Promise<BenchmarkSummary> {
   return postJson<BenchmarkSummary>("/api/benchmark/run", params);
+}
+
+export function evaluateShowcase3D(params: {
+  seed: number;
+  kind: CaseKind;
+  condition: Showcase3DCondition;
+  provider_mode: ProviderMode;
+  beam_z_min_m?: number;
+}): Promise<Showcase3DResponse> {
+  return postJson<Showcase3DResponse>("/api/showcase3d/evaluate", params);
 }

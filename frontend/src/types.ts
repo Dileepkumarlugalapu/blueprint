@@ -60,3 +60,36 @@ export interface BenchmarkSummary {
   failure_counts: Record<string, number>;
   cases: CaseEvaluation[];
 }
+
+export type Showcase3DCondition = "C_2d_only" | "B_unlabeled_3d" | "A_labeled_3d";
+
+export interface Showcase3DOracle {
+  floor_2d_passed: boolean;
+  volumetric_3d_passed: boolean;
+  vertical_penetration_m: number;
+  min_vertical_clearance_m: number;
+  colliding_ids: string[];
+  reason: string;
+  model_scope: string;
+}
+
+export interface Showcase3DEvalResult {
+  verdict: string;
+  reason: string;
+  source: "replay" | "live" | "error";
+  condition: string;
+}
+
+export interface Showcase3DResponse {
+  case_id: string;
+  seed: number;
+  robot_width_m: number;
+  robot_height_m: number;
+  aisle_width_m: number;
+  beam_z_min_m: number;
+  oracle: Showcase3DOracle;
+  evaluation: Showcase3DEvalResult;
+  image_2d_b64: string;
+  image_3d_dual_b64: string;
+  image_vlm_input_b64: string;
+}
